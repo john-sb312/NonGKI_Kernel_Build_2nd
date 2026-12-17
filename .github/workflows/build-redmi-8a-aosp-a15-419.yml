@@ -1,4 +1,4 @@
-name: Build Xiaomi Redmi 8 (AOSP Based A15) (Kernel 4.19)
+name: Build Xiaomi Redmi 8A (AOSP Based A15) (Kernel 4.19)
 
 on:
   workflow_call:
@@ -6,13 +6,13 @@ on:
 
 env:
   # Device env
-  DEVICE_NAME : "redmi_8"
-  DEVICE_CODENAME : "olive"
+  DEVICE_NAME : "redmi_8a"
+  DEVICE_CODENAME : "olivelite"
 
   CUSTOM_CMDS : "CLANG_TRIPLE=aarch64-linux-gnu-"
   EXTRA_CMDS : "LD=ld.lld LLVM=1 LLVM_IAS=1"
 
-  KERNEL_SOURCE : "https://github.com/JackA1ltman/android_kernel_xiaomi_sdm439-4.19.git"
+  KERNEL_SOURCE : "https://github.com/john-sb312/android_kernel_xiaomi_sdm439-4.19.git"
   KERNEL_BRANCH : "ksu-next"
 
   CLANG_SOURCE : "https://github.com/kdrag0n/proton-clang.git"
@@ -92,7 +92,7 @@ env:
 
 jobs:
   build-kernel:
-    name: Xiaomi Redmi 8 (AOSP Based A15) (Kernel 4.19)
+    name: Xiaomi Redmi 8A (AOSP Based A15) (Kernel 4.19)
     runs-on: ubuntu-24.04 # u can changed to ubuntu 22.04, and need container set ubuntu-24.04
     container: ubuntu:focal # if u need use arch linux -> archlinux/archlinux:latest or ubuntu 20.04 -> ubuntu:focal
     env:
@@ -141,7 +141,7 @@ jobs:
       - name: 🛜 Patch Kernel of VPNHide
         uses: ./.github/workflows/patch-vpnhide
 
-      - name: ❗ Redmi 8 BBG Only
+      - name: ❗ Redmi 8A BBG Only
         run: |
           # Only ${{ env.DEVICE_NAME }} use it.
           cd $GITHUB_WORKSPACE/device_kernel
